@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827">\n<link rel="manifest" href="./manifest.webmanifest">\n<meta name="apple-mobile-web-app-capable" content="yes">\n<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">\n<meta name="apple-mobile-web-app-title" content="Flex Pro">
+<title>Flex Pro — Block Planner</title>
+<style>
+:root{--bg:#0b1220;--panel:#131e30;--panel2:#1a2940;--text:#f4f7fb;--muted:#9eacc1;--line:#29384e;--green:#35d39a;--blue:#7aaeff;--orange:#ffbf69}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#101b2c,#080e19 65%);color:var(--text);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.app{max-width:520px;margin:auto;min-height:100vh;padding:env(safe-area-inset-top) 16px calc(24px + env(safe-area-inset-bottom))}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 2px 16px}.brand{font-size:22px;font-weight:800;letter-spacing:.2px}.brand span{color:var(--green)}.sub{color:var(--muted);font-size:12px;margin-top:3px}
+.pill{border:1px solid #285844;color:var(--green);border-radius:30px;padding:7px 10px;font-size:11px;font-weight:700}
+.hero{background:linear-gradient(135deg,#1b3650,#15263c 65%,#163c3b);border:1px solid #31516a;border-radius:22px;padding:19px;margin:5px 0 16px}
+.eyebrow{font-size:11px;color:#b7c9dc;text-transform:uppercase;letter-spacing:1.3px}.hero h1{font-size:27px;line-height:1.15;margin:8px 0}.hero p{color:#c0ccda;font-size:13px;line-height:1.5;margin:0}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 18px}.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:14px}.stat small{color:var(--muted);display:block;font-size:11px}.stat strong{font-size:21px;display:block;margin-top:6px}
+.section{display:flex;justify-content:space-between;align-items:center;margin:20px 2px 10px}.section h2{font-size:16px;margin:0}.section span{font-size:11px;color:var(--muted)}
+.tabs{display:flex;gap:7px;overflow:auto;margin:8px 0 16px}.tab{background:var(--panel);border:1px solid var(--line);color:var(--muted);padding:9px 13px;border-radius:20px;white-space:nowrap;font-size:12px}.tab.active{background:#1b3c3a;border-color:#286d57;color:#7ff0c2}
+label{display:block;color:var(--muted);font-size:12px;margin:10px 0 6px}input,select{width:100%;background:#0d1726;color:var(--text);border:1px solid #34445c;border-radius:11px;padding:12px;font:inherit;outline:none}input:focus,select:focus{border-color:var(--green)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.btn{width:100%;border:0;border-radius:12px;background:var(--green);color:#062319;font-weight:800;padding:13px;margin-top:13px;font-size:14px}.btn.secondary{background:#25364d;color:var(--text);border:1px solid #3a4b63}
+.block{display:flex;justify-content:space-between;gap:12px;align-items:center;background:var(--panel);border:1px solid var(--line);padding:14px;border-radius:15px;margin:9px 0}.block strong{font-size:14px}.block small{display:block;color:var(--muted);font-size:11px;margin-top:5px}.pay{font-size:18px;font-weight:800;color:var(--green);text-align:right}.empty{color:var(--muted);text-align:center;padding:22px;font-size:13px}
+.notice{background:#2a2418;border:1px solid #66502d;color:#f4d39d;border-radius:13px;padding:12px;font-size:12px;line-height:1.5;margin:14px 0}
+.security{display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}.security:last-child{border:0}.check{color:var(--green);font-weight:900}.security b{font-size:13px}.security small{display:block;color:var(--muted);font-size:11px;margin-top:4px;line-height:1.4}
+footer{text-align:center;color:#6f8097;font-size:10px;padding:22px 0 10px}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div><div class="brand">FLEX <span>PRO</span></div><div class="sub" data-i="subtitle">Independent block planner</div></div><button class="pill" id="lang">پښتو / EN</button></header>
+<section class="hero"><div class="eyebrow" data-i="eyebrow">YOUR FLEX WORKSPACE</div><h1 data-i="hero">Plan smarter.<br>Track every dollar.</h1><p data-i="desc">A private companion to organize blocks you find yourself, estimate earnings and track your work.</p></section>
+<div class="stats">
+<div class="stat"><small data-i="today">Today's earnings</small><strong id="todayTotal">$0.00</strong></div>
+<div class="stat"><small data-i="hourly">Average hourly</small><strong id="hourlyAvg">$0.00</strong></div>
+</div>
+<div class="tabs"><button class="tab active" data-tab="planner" data-i="planner">Block planner</button><button class="tab" data-tab="reports" data-i="reports">Reports</button><button class="tab" data-tab="clicker" data-i="clicker">Clicker</button><button class="tab" data-tab="security" data-i="security">Security</button></div>
+<section id="planner">
+<div class="section"><h2 data-i="add">Add a block manually</h2><span data-i="private">Private on this device</span></div>
+<div class="card">
+<label data-i="station">Station</label><input id="station" placeholder="e.g. Sacramento (DAX5)">
+<div class="grid2"><div><label data-i="date">Date</label><input id="date" type="date"></div><div><label data-i="hours">Duration (hours)</label><input id="hours" type="number" min=".5" step=".5" placeholder="4"></div></div>
+<div class="grid2"><div><label data-i="pay">Block pay ($)</label><input id="pay" type="number" min="0" step=".01" placeholder="100"></div><div><label data-i="minrate">Minimum hourly ($)</label><input id="minrate" type="number" min="0" step=".5" placeholder="25"></div></div>
+<button class="btn" id="addBlock" data-i="save">Save block</button>
+</div>
+<div class="section"><h2 data-i="saved">Your saved blocks</h2><span id="count">0</span></div>
+<div id="blocks"><div class="empty" data-i="empty">No blocks saved yet. Add one above.</div></div>
+<div class="notice" data-i="notice">This app does not connect to Amazon, access your Flex account, or accept blocks. Enter block details yourself. No Amazon password is requested.</div>
+</section>
+<section id="reports" class="hidden">
+<div class="section"><h2 data-i="summary">Earnings summary</h2></div>
+<div class="stats"><div class="stat"><small data-i="total">Total saved pay</small><strong id="allTotal">$0.00</strong></div><div class="stat"><small data-i="hoursTotal">Total hours</small><strong id="allHours">0</strong></div></div>
+<div class="card"><div class="section"><h2 data-i="rate">Average hourly rate</h2></div><strong id="reportRate" style="font-size:26px;color:var(--green)">$0.00</strong></div>
+</section>
+<section id="clicker" class="hidden">
+<div class="section"><h2 data-i="clickTitle">Built-in clicker</h2><span data-i="insideOnly">Flex Pro only</span></div>
+<div class="card">
+<div class="stats">
+<div class="stat"><small data-i="tapCount">Tap count</small><strong id="tapCount">0</strong></div>
+<div class="stat"><small data-i="clickState">Status</small><strong id="clickState">Stopped</strong></div>
+</div>
+<label data-i="interval">Practice interval (seconds)</label>
+<input id="interval" type="number" min="1" max="60" value="5">
+<button class="btn" id="tapButton" data-i="tap">TAP TO COUNT</button>
+<button class="btn secondary" id="resetTap" data-i="reset">Reset counter</button>
+<div class="notice" data-i="clickLimit">This built-in counter records taps only inside Flex Pro. iPhone does not allow this web app to click or control Amazon Flex or other apps. It does not auto-refresh offers or accept blocks.</div>
+</div>
+</section>
+<section id="security" class="hidden">
+<div class="section"><h2 data-i="protect">Privacy & security</h2></div>
+<div class="card">
+<div class="security"><span class="check">✓</span><div><b data-i="noPass">No Amazon password</b><small data-i="noPassDesc">Never enter or store your Amazon login in this app.</small></div></div>
+<div class="security"><span class="check">✓</span><div><b data-i="noConnect">No Amazon connection</b><small data-i="noConnectDesc">No automated sign-in, scraping, repeated requests or block acceptance.</small></div></div>
+<div class="security"><span class="check">✓</span><div><b data-i="local">Local-only records</b><small data-i="localDesc">Saved block details stay in this browser on this device. Avoid entering sensitive personal information.</small></div></div>
+<div class="security"><span class="check">✓</span><div><b data-i="control">Delete your data</b><small data-i="controlDesc">Clear all saved block details from this device at any time.</small></div></div>
+<button class="btn secondary" id="clear" data-i="clear">Delete all saved data</button>
+</div>
+<div class="notice" data-i="limit">This first prototype is a planner, not an Amazon integration. Face ID and server-side encryption require a native app and secure backend; this web version does not claim to provide them.</div>
+</section>
+<footer>FLEX PRO · Independent planning tool · Not affiliated with Amazon</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+let blocks=[];
+try{blocks=JSON.parse(localStorage.getItem('flexpro_blocks')||'[]')}catch(e){blocks=[]}
+let pashto=false;
+const words={
+en:{subtitle:"Independent block planner",eyebrow:"YOUR FLEX WORKSPACE",hero:"Plan smarter.<br>Track every dollar.",desc:"A private companion to organize blocks you find yourself, estimate earnings and track your work.",today:"Today's earnings",hourly:"Average hourly",planner:"Block planner",reports:"Reports",security:"Security",clicker:"Clicker",clickTitle:"Built-in clicker",insideOnly:"Flex Pro only",tapCount:"Tap count",clickState:"Status",interval:"Practice interval (seconds)",tap:"TAP TO COUNT",reset:"Reset counter",clickLimit:"This built-in counter records taps only inside Flex Pro. iPhone does not allow this web app to click or control Amazon Flex or other apps. It does not auto-refresh offers or accept blocks.",add:"Add a block manually",private:"Private on this device",station:"Station",date:"Date",hours:"Duration (hours)",pay:"Block pay ($)",minrate:"Minimum hourly ($)",save:"Save block",saved:"Your saved blocks",empty:"No blocks saved yet. Add one above.",notice:"This app does not connect to Amazon, access your Flex account, or accept blocks. Enter block details yourself. No Amazon password is requested.",summary:"Earnings summary",total:"Total saved pay",hoursTotal:"Total hours",rate:"Average hourly rate",protect:"Privacy & security",noPass:"No Amazon password",noPassDesc:"Never enter or store your Amazon login in this app.",noConnect:"No Amazon connection",noConnectDesc:"No automated sign-in, scraping, repeated requests or block acceptance.",local:"Local-only records",localDesc:"Saved block details stay in this browser on this device. Avoid entering sensitive personal information.",control:"Delete your data",controlDesc:"Clear all saved block details from this device at any time.",clear:"Delete all saved data",limit:"This first prototype is a planner, not an Amazon integration. Face ID and server-side encryption require a native app and secure backend; this web version does not claim to provide them.",remove:"Remove"},
+ps:{subtitle:"د بلاکونو خپلواک پلان جوړوونکی",eyebrow:"ستاسو د Flex کاري ځای",hero:"هوښیار پلان جوړ کړئ.<br>هر ډالر حساب کړئ.",desc:"د هغو بلاکونو د تنظیم، عاید اټکل او کاري راپور لپاره شخصي وسیله چې تاسې یې پخپله پیدا کوئ.",today:"د نن ورځې عاید",hourly:"د ساعت منځنی عاید",planner:"د بلاک پلان",reports:"راپورونه",security:"امنیت",clicker:"کلیکر",clickTitle:"دننه جوړ کلیکر",insideOnly:"یوازې Flex Pro",tapCount:"د ټچونو شمېر",clickState:"حالت",interval:"د تمرین وقفه (ثانیې)",tap:"د شمېر لپاره ټچ وکړئ",reset:"شمېر صفر کړئ",clickLimit:"دا کلیکر یوازې د Flex Pro دننه ټچونه شمېري. iPhone دا ویب اپ ته اجازه نه ورکوي چې Amazon Flex یا بل اپ کنټرول کړي. دا آفرونه په اتومات ډول نه تازه کوي او بلاک نه قبلوي.",add:"بلاک په لاس اضافه کړئ",private:"په همدې وسیله کې شخصي",station:"سټېشن",date:"نېټه",hours:"موده (ساعتونه)",pay:"د بلاک پیسې ($)",minrate:"لږ تر لږه ساعتنی عاید ($)",save:"بلاک ثبت کړئ",saved:"ستاسو ثبت شوي بلاکونه",empty:"تر اوسه بلاک نشته. پورته یې اضافه کړئ.",notice:"دا اپ له Amazon سره نه نښلي، ستاسې Flex حساب ته لاسرسی نه لري او بلاک نه قبلوي. معلومات پخپله ولیکئ. د Amazon پاسورډ نه غواړي.",summary:"د عاید لنډیز",total:"ټول ثبت شوي عاید",hoursTotal:"ټول ساعتونه",rate:"د ساعت منځنی عاید",protect:"محرمیت او امنیت",noPass:"د Amazon پاسورډ نه غواړي",noPassDesc:"خپل Amazon پاسورډ هېڅکله دلته مه لیکئ او مه یې ساتئ.",noConnect:"له Amazon سره اتصال نشته",noConnectDesc:"اتومات ننوتل، د معلوماتو راټولول، تکراري غوښتنې یا د بلاک قبلول نه کوي.",local:"معلومات یوازې په وسیله کې",localDesc:"ثبت شوي بلاکونه د همدې وسیلې په براوزر کې ساتل کېږي. حساس شخصي معلومات مه داخلوئ.",control:"خپل معلومات حذف کړئ",controlDesc:"هر وخت ټول ثبت شوي بلاکونه له دې وسیلې پاکولی شئ.",clear:"ټول ثبت شوي معلومات حذف کړئ",limit:"دا لومړنۍ نمونه د پلان وسیله ده، د Amazon اتصال نه دی. Face ID او د سرور کوډ کول اصلي iPhone اپ او خوندي سرور ته اړتیا لري؛ دا ویب نسخه د دغو ځانګړتیاوو ادعا نه کوي.",remove:"حذف"}
+};
+function money(n){return new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(n||0)}
+function save(){localStorage.setItem('flexpro_blocks',JSON.stringify(blocks));render()}
+function render(){
+ const total=blocks.reduce((s,b)=>s+b.pay,0), hrs=blocks.reduce((s,b)=>s+b.hours,0);
+ $('todayTotal').textContent=money(blocks.filter(b=>b.date===new Date().toISOString().slice(0,10)).reduce((s,b)=>s+b.pay,0));
+ $('hourlyAvg').textContent=money(hrs?total/hrs:0);$('allTotal').textContent=money(total);$('allHours').textContent=hrs.toFixed(1);$('reportRate').textContent=money(hrs?total/hrs:0);$('count').textContent=blocks.length;
+ $('blocks').innerHTML='';
+ if(!blocks.length){$('blocks').innerHTML='<div class="empty">'+words[pashto?'ps':'en'].empty+'</div>';return}
+ [...blocks].reverse().forEach((b,ri)=>{const i=blocks.length-1-ri,el=document.createElement('div');el.className='block';const left=document.createElement('div'),right=document.createElement('div'),title=document.createElement('strong'),small=document.createElement('small'),pay=document.createElement('div'),rate=document.createElement('small'),del=document.createElement('button');title.textContent=b.station;small.textContent=b.date+' · '+b.hours+' hrs';pay.className='pay';pay.textContent=money(b.pay);rate.textContent=money(b.pay/b.hours)+'/hr';del.textContent='×';del.setAttribute('aria-label','Remove block');del.style='margin-left:8px;background:none;color:#ff9b9b;border:0;font-size:20px';del.onclick=()=>{blocks.splice(i,1);save()};left.append(title,small);right.append(pay,rate,del);el.append(left,right);$('blocks').append(el)});
+}
+$('addBlock').onclick=()=>{const station=$('station').value.trim(),date=$('date').value,hours=Number($('hours').value),pay=Number($('pay').value);if(!station||!date||hours<=0||pay<=0){alert(pashto?'مهرباني وکړئ سټېشن، نېټه، ساعتونه او پیسې سمې ولیکئ.':'Please enter a station, date, duration and pay.');return}blocks.push({station,date,hours,pay});save();$('station').value='';$('hours').value='';$('pay').value=''};
+document.querySelectorAll('.tab').forEach(btn=>btn.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===btn));['planner','reports','security'].forEach(id=>$(id).classList.toggle('hidden',id!==btn.dataset.tab))});
+$('clear').onclick=()=>{if(confirm(pashto?'ټول ثبت شوي معلومات حذف شي؟':'Delete all saved block details from this device?')){blocks=[];save()}};
+$('lang').onclick=()=>{pashto=!pashto;document.documentElement.lang=pashto?'ps':'en';document.querySelectorAll('[data-i]').forEach(el=>{const key=el.dataset.i;if(words[pashto?'ps':'en'][key])el.innerHTML=words[pashto?'ps':'en'][key]});$('lang').textContent=pashto?'English':'پښتو';render()};
+let taps=0;
+$('tapButton').onclick=()=>{$('tapCount').textContent=String(++taps)};
+$('resetTap').onclick=()=>{taps=0;$('tapCount').textContent='0'};
+$('date').value=new Date().toISOString().slice(0,10);render();
+</script>
+<script>
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+}
+</script>
+</body>
+</html>

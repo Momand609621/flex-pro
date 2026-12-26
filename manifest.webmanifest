@@ -1,0 +1,10 @@
+{
+  "name": "Flex Pro",
+  "short_name": "Flex Pro",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1220",
+  "theme_color": "#101827",
+  "description": "Independent block planner and earnings tracker."
+}
